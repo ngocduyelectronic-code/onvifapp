@@ -19,8 +19,10 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Cài đặt Gradle và tạo file gradlew
+      - name: Cài đặt Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
 
       - name: Biên dịch file APK
         run: gradle assembleDebug
