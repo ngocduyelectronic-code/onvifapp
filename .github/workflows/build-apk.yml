@@ -8,9 +8,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: ./app
 
     steps:
       - name: Tải mã nguồn
@@ -22,14 +19,14 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Cấp quyền chạy Gradle
-        run: chmod +x gradlew
+      - name: Cài đặt Gradle và tạo file gradlew
+        uses: gradle/actions/setup-gradle@v4
 
       - name: Biên dịch file APK
-        run: ./gradlew assembleDebug
+        run: gradle assembleDebug
 
       - name: Xuất file APK
         uses: actions/upload-artifact@v4
         with:
           name: app-debug-apk
-          path: app/app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/debug/app-debug.apk
